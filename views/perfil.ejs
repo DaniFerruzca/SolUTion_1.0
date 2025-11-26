@@ -1,0 +1,22 @@
+<!-- views/perfil.ejs -->
+<%- include("Template/encabezado.ejs", {titulo: "Perfil de Usuario"}) %>
+
+<h2 class="text-center mb-4">Perfil de <%= rol === 'usuario' ? 'Usuario' : 'Mantenimiento' %></h2>
+
+<div class="card p-4 mx-auto" style="max-width: 400px;">
+    <p><strong>Rol:</strong> <span class="badge bg-<%= rol === 'usuario' ? 'primary' : 'secondary' %>"><%= rol.toUpperCase() %></span></p>
+    <p><strong>ID (Mongo):</strong> <code><%= datos.id %></code></p>
+    <p><strong>Nombre:</strong> <%= datos.nombre %></p>
+    <p><strong>Email:</strong> <%= datos.email %></p>
+</div>
+
+<div class="mt-4 text-center">
+    <% if (rol === 'usuario') { %>
+        <a href="/mis-reportes" class="btn btn-info me-2">Ver mis Reportes</a>
+    <% } else { %>
+        <a href="/reportes-recibidos" class="btn btn-info me-2">Ver Reportes Recibidos</a>
+    <% } %>
+    <a href="/logout" class="btn btn-danger">Cerrar Sesión</a>
+</div>
+
+<%- include("Template/pie.ejs") %>
